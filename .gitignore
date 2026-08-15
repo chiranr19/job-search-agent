@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# ADK runtime / session state
+.adk/
+*.db
+
+# Secrets
+.env
+.env.local
+
+# Generated output
+tailored_resume*.md
+*.pdf
+
+# OS
+.DS_Store

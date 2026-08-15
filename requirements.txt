@@ -1,0 +1,11 @@
+# Google Agent Development Kit (bundles google-genai for Gemini)
+google-adk>=1.0.0
+
+# Multi-board job scraping (imported as `jobspy`)
+python-jobspy>=1.1.79
+
+# Data handling for the scraper tool
+pandas>=2.0
+
+# Load GOOGLE_API_KEY from .env for the programmatic runner
+python-dotenv>=1.0
