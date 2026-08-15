@@ -1,19 +1,31 @@
 # Job-Search Agent
 
-A multi-agent job-search assistant built on the [Google Agent Development Kit
-(ADK)](https://google.github.io/adk-docs/) with Gemini. It runs a three-stage
-pipeline and shares state between stages:
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Google ADK](https://img.shields.io/badge/Google-ADK-4285F4?logo=google&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-2.5-8E75B2?logo=googlegemini&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-```
-JobFinder  ──►  JobMatcher  ──►  ResumeTailor
-(discover)      (score fit)      (rewrite resume for the top match)
+A multi-agent job-search assistant built on the [Google Agent Development Kit
+(ADK)](https://google.github.io/adk-docs/) with Gemini. Three specialised agents run
+in sequence, each consuming the previous stage's output through shared session state.
+
+```mermaid
+flowchart LR
+    U([User query]) --> F
+    subgraph Pipeline [SequentialAgent: JobSearchOrchestrator]
+      direction LR
+      F[JobFinder<br/>gemini-2.5-flash<br/>scrape_jobs] --> M[JobMatcher<br/>gemini-2.5-flash<br/>filter_by_salary]
+      M --> T[ResumeTailor<br/>gemini-2.5-pro<br/>tailor_resume]
+    end
+    T --> R([Tailored resume<br/>markdown])
+    style T fill:#8E75B2,color:#fff
 ```
 
 | Stage | Model | Tool | Job |
 |---|---|---|---|
 | **JobFinder** | gemini-2.5-flash | `scrape_jobs` (JobSpy → Indeed, ZipRecruiter, Glassdoor) | Find roles matching target titles / pay / location |
 | **JobMatcher** | gemini-2.5-flash | `filter_by_salary` | Drop under-paying roles, score the rest 1–100 against the candidate profile |
-| **ResumeTailor** | gemini-2.5-pro | `tailor_resume` | Rewrite the base resume for the single best match, keyword-aligned, no fabrication |
+| **ResumeTailor** | gemini-2.5-pro | `tailor_resume` | Rewrite the base resume for the top match, keyword-aligned, no fabrication |
 
 The candidate profile and `data/base_resume.md` are **synthetic sample data** —
 replace them with your own before using this for real applications.
@@ -23,7 +35,6 @@ replace them with your own before using this for real applications.
 ```bash
 python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
 cp .env.example .env         # then add your Gemini API key
 ```
 
@@ -64,8 +75,8 @@ job_search_agent/
 
 - **Job sources:** JobSpy scrapes Indeed, ZipRecruiter, and Glassdoor. LinkedIn is
   intentionally excluded — its scraping is rate-limited and unreliable.
-- **Tooling:** ADK's built-in `google_search` can't be combined with other tools on
-  the same agent, so JobFinder uses the JobSpy `scrape_jobs` tool for discovery.
+- **Tooling:** ADK's built-in `google_search` can't be combined with other tools on the
+  same agent, so JobFinder uses the JobSpy `scrape_jobs` tool for discovery.
 - **Rate limits:** scraping many boards quickly can get throttled; keep result counts modest.
 
 ## License
