@@ -1,3 +1,4 @@
+# ✦ @chiranr19 · © 2026 All Rights Reserved · proprietary · sigil:6ZCNZKHIL4UXU47Q
 """Programmatic runner for the job-search agent (no `adk web` required).
 
 Usage:

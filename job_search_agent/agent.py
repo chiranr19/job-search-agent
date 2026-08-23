@@ -1,3 +1,4 @@
+# ✦ @chiranr19 · © 2026 All Rights Reserved · proprietary · sigil:6ZCNZKHIL4UXU47Q
 """Job-search agent — a 3-stage ADK pipeline.
 
 JobFinder (discover roles) -> JobMatcher (score against the candidate profile)
