@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![Google ADK](https://img.shields.io/badge/Google-ADK-4285F4?logo=google&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-2.5-8E75B2?logo=googlegemini&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
+![License](https://img.shields.io/badge/license-proprietary-F6465D)
 
 A multi-agent job-search assistant built on the [Google Agent Development Kit
 (ADK)](https://google.github.io/adk-docs/) with Gemini. Three specialised agents run
@@ -83,4 +83,4 @@ job_search_agent/
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+**Proprietary — All Rights Reserved.** Source-available for viewing only; not open source. No use, copy, or reuse without written permission. See [LICENSE](LICENSE).
